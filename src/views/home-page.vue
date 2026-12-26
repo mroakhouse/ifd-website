@@ -14,23 +14,26 @@ const upcoming = computed(() => shows.value.upcoming.length > 0)
 </script>
 <template>
   <section class="hero">
-    <div class="hero-art" aria-hidden="true"><img src="/Logo.png" alt="" /></div>
     <div class="hero-content wrap">
       <p class="eyebrow"><span class="red-dot"></span> IN DISTORTION WE TRUST · EST. 2016</p>
-      <h1>ISSUED FOR<br /><span>DESTRUCTION.</span></h1>
+      <h1>
+        <img class="hero-logo" src="/new_logo_badass_transparent.png" alt="Issued For Destruction" />
+      </h1>
       <p class="hero-tagline">Probably the worst band in the world.</p>
       <div class="actions">
         <router-link class="button primary" to="/songs">Turn it up <span>↗</span></router-link
         ><router-link class="button" to="/shows">Catch us live <span>→</span></router-link>
       </div>
-      <div class="hero-bottom">
-        <span>HEAVY RIFFS. NO APOLOGIES.</span><a href="#latest">ENTER THE NOISE ↓</a>
-      </div>
     </div>
+    <a class="hero-scroll" href="#latest">ENTER THE NOISE ↓</a>
   </section>
   <div class="ticker" aria-hidden="true">
-    <span>FORGED IN DISTORTION</span> ✳ <span>DRIVEN BY CHAOS</span> ✳
-    <span>ISSUED FOR DESTRUCTION</span> ✳
+    <div class="ticker-track">
+      <span v-for="copy in 2" :key="copy"
+        >FORGED IN DISTORTION ✳ DRIVEN BY CHAOS ✳ ISSUED FOR DESTRUCTION ✳ HEAVY. LOUD.
+        UNFILTERED. ✳&nbsp;</span
+      >
+    </div>
   </div>
   <section id="latest" class="section wrap">
     <div class="section-heading">

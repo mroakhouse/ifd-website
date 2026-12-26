@@ -4,7 +4,7 @@
   color: #eeeae2;
   background: #10100f;
   font-synthesis: none;
-  --red: #dd3f31;
+  --red: #cf3242;
   --muted: #a5a29a;
   --line: #33332e;
   --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
@@ -62,7 +62,8 @@ h2,
 h3 {
   font-family: var(--display);
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   margin: 0;
 }
 h1 {
@@ -86,8 +87,10 @@ h3 {
 }
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: #10100f;
-  position: relative;
+  background: rgba(16, 16, 15, 0.88);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
   z-index: 10;
 }
 .nav {
@@ -97,21 +100,19 @@ h3 {
   justify-content: space-between;
   gap: 30px;
 }
-.wordmark {
-  font-family: var(--display);
-  font-weight: 800;
-  line-height: 0.9;
-  font-size: 25px;
-  letter-spacing: -0.02em;
-  display: block;
+.brand img {
+  height: 46px;
+  width: auto;
 }
-.wordmark span {
+.footer .brand img {
+  height: 60px;
+}
+.footer .brand span {
   display: block;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 8px;
-  letter-spacing: 2px;
   margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 .nav-links {
   display: flex;
@@ -151,48 +152,61 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 640px;
-  background: radial-gradient(ellipse at 80% 40%, #3e2620 0, transparent 60%), #111110;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(207, 50, 66, 0.3) 0, transparent 55%),
+    #10100f;
 }
+/* Vignette: darkens the edges and fades the skull into the next section. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, #10100f 85%),
+    linear-gradient(transparent 70%, #10100f);
+}
+/* Film grain over everything, so the flat colours feel printed and raw. */
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0.12;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, #111 3px, #111 4px);
-}
-.hero-art {
-  position: absolute;
-  width: 740px;
-  right: -40px;
-  top: -40px;
-  opacity: 0.48;
-  mask-image: linear-gradient(90deg, transparent, #000 40%);
-  transform: rotate(-8deg);
-}
-.hero-art img {
-  width: 100%;
-  filter: grayscale(1) sepia(0.4);
-  mix-blend-mode: screen;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .hero-content {
-  position: relative;
-  z-index: 1;
-  padding-top: 105px;
-  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 110px 140px;
 }
-.hero h1 {
-  font-size: clamp(4rem, 8.7vw, 8.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.035em;
-}
-.hero h1 span {
-  color: var(--red);
+.hero-logo {
+  width: min(760px, 88vw);
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.85));
 }
 .hero-tagline {
-  font-size: 18px;
-  margin: 28px 0 30px;
+  font: 600 clamp(1rem, 1.6vw, 1.3rem) var(--display);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #d8d1c3;
+  margin: 30px 0 34px;
+}
+.hero .actions {
+  justify-content: center;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
 }
 .actions {
   display: flex;
@@ -232,26 +246,25 @@ h3 {
   opacity: 0.5;
   cursor: wait;
 }
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 77px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #aba59b;
-}
 .ticker {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 30px;
-  white-space: nowrap;
   overflow: hidden;
-  background: #d8d1c3;
-  color: #292924;
-  padding: 17px 20px;
-  font: 700 20px var(--display);
-  letter-spacing: 2px;
+  white-space: nowrap;
+  background: var(--red);
+  color: #10100f;
+  padding-block: 14px;
+  font: 800 22px var(--display);
+  letter-spacing: 3px;
+}
+/* The text is rendered twice, so sliding by half loops without a jump. */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 35s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .section {
   padding-block: 84px;
@@ -298,10 +311,22 @@ h3 {
   flex-shrink: 0;
 }
 .live-band {
-  background: #1b1c18;
+  position: relative;
+  overflow: hidden;
+  background: #161614;
   border-block: 1px solid #33352d;
 }
+.live-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* 40% puts the face in the empty space between the heading and the show card. */
+  background: url('/skull_reaper.png') 40% 0 / 560px no-repeat;
+  opacity: 0.3;
+}
 .live-feature {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 100px;
@@ -469,6 +494,14 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(0.7);
+  transition:
+    filter 0.3s,
+    transform 0.3s;
+}
+.news-card:hover .news-image img {
+  filter: none;
+  transform: scale(1.04);
 }
 .news-card h2 {
   font-size: 2rem;
@@ -648,30 +681,12 @@ h3 {
 .preview-story p {
   overflow-wrap: anywhere;
 }
-@media (min-width: 1500px) {
-  .hero-art {
-    right: calc((100vw - 1400px) / 2);
-  }
-}
 @media (max-width: 950px) {
   .wrap {
     width: calc(100% - 48px);
   }
   .nav-links {
     gap: 20px;
-  }
-  .hero-art {
-    right: -210px;
-    opacity: 0.36;
-  }
-  .hero-content {
-    padding-top: 85px;
-  }
-  .hero {
-    min-height: 590px;
-  }
-  .hero-bottom {
-    margin-top: 90px;
   }
   .live-feature {
     gap: 40px;
@@ -700,8 +715,8 @@ h3 {
   .nav {
     height: 82px;
   }
-  .wordmark {
-    font-size: 21px;
+  .site-header .brand img {
+    height: 36px;
   }
   .menu-toggle {
     display: block;
@@ -733,39 +748,22 @@ h3 {
   .nav-listen {
     margin-top: 10px;
   }
-  .hero {
-    min-height: 600px;
-  }
   .hero-content {
-    padding-top: 82px;
-  }
-  .hero h1 {
-    font-size: clamp(3.5rem, 12vw, 5rem);
+    padding-block: 70px 110px;
   }
   .hero .eyebrow {
     font-size: 9px;
     letter-spacing: 1.5px;
   }
-  .hero-art {
-    width: 610px;
-    right: -255px;
-    top: 0;
-    opacity: 0.32;
-  }
   .hero-tagline {
-    max-width: 240px;
-    font-size: 16px;
-  }
-  .hero-bottom {
-    font-size: 8px;
-    letter-spacing: 1px;
-    gap: 15px;
-    margin-top: 88px;
+    letter-spacing: 0.15em;
   }
   .ticker {
-    justify-content: flex-start;
-    font-size: 16px;
-    padding-block: 14px;
+    font-size: 17px;
+  }
+  .live-band::before {
+    background-position: right -120px top;
+    opacity: 0.15;
   }
   .section {
     padding-block: 55px;
@@ -884,6 +882,7 @@ h3 {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

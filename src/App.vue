@@ -13,8 +13,10 @@ onMounted(loadContent)
     <router-view />
   </main>
   <footer class="footer wrap">
-    <router-link class="wordmark" to="/"
-      >ISSUED FOR<br />DESTRUCTION<span>EST. 2016</span></router-link
+    <router-link class="brand" to="/"
+      ><img src="/new_logo_clean_transparent.png" alt="Issued For Destruction home" /><span
+        >EST. 2016</span
+      ></router-link
     >
     <SocialLinks />
     <div class="footer-meta">

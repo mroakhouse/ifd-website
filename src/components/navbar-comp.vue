@@ -16,9 +16,9 @@ watch(
 <template>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <router-link to="/" class="wordmark" aria-label="Issued For Destruction home"
-        >ISSUED FOR<br />DESTRUCTION<span>HEAVY. LOUD. UNFILTERED.</span></router-link
-      >
+      <router-link to="/" class="brand"
+        ><img src="/new_logo_clean_transparent.png" alt="Issued For Destruction home"
+      /></router-link>
       <button
         class="menu-toggle"
         :aria-expanded="open"
