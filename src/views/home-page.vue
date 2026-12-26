@@ -17,7 +17,11 @@ const upcoming = computed(() => shows.value.upcoming.length > 0)
     <div class="hero-content wrap">
       <p class="eyebrow"><span class="red-dot"></span> IN DISTORTION WE TRUST · EST. 2016</p>
       <h1>
-        <img class="hero-logo" src="/new_logo_badass_transparent.png" alt="Issued For Destruction" />
+        <img
+          class="hero-logo"
+          src="/new_logo_badass_transparent.png"
+          alt="Issued For Destruction"
+        />
       </h1>
       <p class="hero-tagline">Probably the worst band in the world.</p>
       <div class="actions">
@@ -30,8 +34,8 @@ const upcoming = computed(() => shows.value.upcoming.length > 0)
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
       <span v-for="copy in 2" :key="copy"
-        >FORGED IN DISTORTION ✳ DRIVEN BY CHAOS ✳ ISSUED FOR DESTRUCTION ✳ HEAVY. LOUD.
-        UNFILTERED. ✳&nbsp;</span
+        >FORGED IN DISTORTION ✳ DRIVEN BY CHAOS ✳ ISSUED FOR DESTRUCTION ✳ HEAVY. LOUD. UNFILTERED.
+        ✳&nbsp;</span
       >
     </div>
   </div>
@@ -50,7 +54,11 @@ const upcoming = computed(() => shows.value.upcoming.length > 0)
         :to="'/news/' + story.id"
         class="news-card"
         ><div class="news-image">
-          <img :src="story.image || '/Logo.png'" :alt="story.title" loading="lazy" />
+          <img
+            :src="story.image || '/new_logo_badass_transparent.png'"
+            :alt="story.title"
+            loading="lazy"
+          />
         </div>
         <p class="eyebrow">{{ formatDate(story.date) }}</p>
         <h3>{{ story.title }}</h3>

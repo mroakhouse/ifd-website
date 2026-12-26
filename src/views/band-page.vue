@@ -26,10 +26,12 @@ import { content } from '../lib/content'
         <!-- Stable IDs keep each card tied to its member if the lineup is reordered. -->
         <article v-for="(member, index) in content.members" :key="member.id" class="member-card">
           <div class="portrait">
-            <!-- Use the band logo when a member has no photo URL. -->
-            <img :src="member.image || '/Logo.png'" :alt="member.name" loading="lazy" /><span
-              >0{{ index + 1 }}</span
-            >
+            <!-- Use the skull when a member has no photo yet. -->
+            <img
+              :src="member.image || '/skull_reaper.png'"
+              :alt="member.name"
+              loading="lazy"
+            /><span>0{{ index + 1 }}</span>
           </div>
           <p class="eyebrow">{{ member.role }}</p>
           <h3>{{ member.name }}</h3>

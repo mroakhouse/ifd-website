@@ -43,7 +43,11 @@ const story = computed(() => content.news.find((item) => item.id === route.param
           class="news-card"
           :to="'/news/' + item.id"
           ><div class="news-image">
-            <img :src="item.image || '/Logo.png'" :alt="item.title" loading="lazy" />
+            <img
+              :src="item.image || '/new_logo_badass_transparent.png'"
+              :alt="item.title"
+              loading="lazy"
+            />
           </div>
           <p class="eyebrow">{{ formatDate(item.date) }}</p>
           <h2>{{ item.title }}</h2>

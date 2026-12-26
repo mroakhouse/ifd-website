@@ -13,7 +13,11 @@ import { content, contentStatus, loadContent } from '../lib/content'
     </p>
     <div v-for="release in content.music" :key="release.id" class="music-feature">
       <div class="album-art">
-        <img :src="release.image || '/Logo.png'" :alt="release.title + ' artwork'" loading="lazy" />
+        <img
+          :src="release.image || '/new_logo_badass_transparent.png'"
+          :alt="release.title + ' artwork'"
+          loading="lazy"
+        />
       </div>
       <div>
         <p class="eyebrow">LISTEN ON {{ release.platform }}</p>

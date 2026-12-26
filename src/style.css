@@ -503,6 +503,13 @@ h3 {
   filter: none;
   transform: scale(1.04);
 }
+/* The wide logo is shown whole and in colour; photos keep filling the frame. */
+.news-image img[src^='/new_logo'],
+.album-art img[src^='/new_logo'] {
+  object-fit: contain;
+  padding: 8%;
+  filter: none;
+}
 .news-card h2 {
   font-size: 2rem;
 }

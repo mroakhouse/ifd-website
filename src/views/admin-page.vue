@@ -174,17 +174,20 @@ function pickPhoto(event) {
   photoFile.value = event.target.files[0] || null
   event.target.value = ''
 }
-// Upload the cropped photo and put its address in the member's photo field.
+// Frame shape per section, matching how the site shows the image. Sections not
+// listed here get no upload button.
+const photoAspect = { news: 16 / 10, members: 4 / 5 }
+// Upload the cropped photo and put its address in the entry's image field.
 // Like any other edit, it becomes public only when Save changes is clicked.
 async function uploadPhoto(photo) {
-  const member = item.value
+  const entry = item.value
   photoFile.value = null
   await run(async () => {
     const result = await api(
       { method: 'POST', headers: { 'Content-Type': photo.type }, body: photo },
       '/api/images',
     )
-    member.image = result.url
+    entry.image = result.url
     notice.value = 'Photo uploaded. Click Save changes to publish it.'
   })
 }
@@ -404,7 +407,7 @@ onBeforeRouteLeave(() => !dirty.value || window.confirm('Leave and discard unsav
                     ><label class="field"
                       >Image URL (optional)<input
                         v-model="item.image"
-                        placeholder="https://… or /members/…"
+                        placeholder="Upload below, https://… or /…"
                         maxlength="2000"
                     /></label>
                   </div>
@@ -528,24 +531,32 @@ onBeforeRouteLeave(() => !dirty.value || window.confirm('Leave and discard unsav
                       >Upload a photo below, or use an HTTPS image link or an existing image in
                       /members/.</small
                     ></label
-                  ><label v-if="!photoFile" class="field"
-                    >Upload photo<input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp"
-                      @change="pickPhoto" /></label
-                  ><PhotoCropper
-                    v-else
-                    :file="photoFile"
-                    @crop="uploadPhoto"
-                    @cancel="photoFile = null" /><img
+                  ><label class="field"
+                    >Biography<textarea v-model="item.bio" rows="7" maxlength="5000" /></label
+                ></template>
+                <div v-if="photoAspect[tab]">
+                  <img
                     v-if="
                       item.image && (/^https:\/\//.test(item.image) || /^\/(?!\/)/.test(item.image))
                     "
                     class="editor-preview"
                     :src="item.image"
-                    :alt="item.name" /><label class="field"
-                    >Biography<textarea v-model="item.bio" rows="7" maxlength="5000" /></label
-                ></template>
+                    alt="Current image"
+                  />
+                  <label v-if="!photoFile" class="field"
+                    >Upload photo<input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      @change="pickPhoto"
+                  /></label>
+                  <PhotoCropper
+                    v-else
+                    :file="photoFile"
+                    :aspect="photoAspect[tab]"
+                    @crop="uploadPhoto"
+                    @cancel="photoFile = null"
+                  />
+                </div>
                 <p>
                   <button class="text-link danger" @click="remove">Remove {{ entryName }}</button>
                 </p>
