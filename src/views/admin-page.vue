@@ -11,6 +11,7 @@ import {
   requestPasswordRecovery,
 } from '@netlify/identity'
 import { loadContent } from '../lib/content'
+import PhotoCropper from '../components/photo-cropper.vue'
 
 // Refs hold changing values that Vue uses to update the page. In this script,
 // read or change them through .value; the template unwraps them automatically.
@@ -40,7 +41,8 @@ const data = ref(null),
   baseline = ref(''),
   tab = ref('news'),
   selected = ref(null),
-  preview = ref(false)
+  preview = ref(false),
+  photoFile = ref(null)
 
 // Computed values update when their reactive inputs change.
 // Compare the whole content snapshot to detect edits, additions, and removals.
@@ -80,8 +82,8 @@ const isAdmin = computed(() => user.value?.roles?.includes('admin'))
 
 // Send an editor request and turn API failures into messages that run() can display.
 
-async function api(options) {
-  const response = await fetch('/api/content?admin=1', options)
+async function api(options, url = '/api/content?admin=1') {
+  const response = await fetch(url, options)
   // A plain Vite server may return HTML here because it cannot run Netlify Functions.
   if (!response.headers.get('content-type')?.includes('application/json'))
     throw new Error(
@@ -158,12 +160,33 @@ function toggleRecovery() {
 function selectEntry(id) {
   selected.value = id
   preview.value = false
+  photoFile.value = null
 }
 // Clear entry-specific state when moving to a different content section.
 function chooseTab(value) {
   tab.value = value
   selected.value = null
   preview.value = false
+  photoFile.value = null
+}
+// Open the cropper for the chosen file. Clearing the input lets the same file be picked again.
+function pickPhoto(event) {
+  photoFile.value = event.target.files[0] || null
+  event.target.value = ''
+}
+// Upload the cropped photo and put its address in the member's photo field.
+// Like any other edit, it becomes public only when Save changes is clicked.
+async function uploadPhoto(photo) {
+  const member = item.value
+  photoFile.value = null
+  await run(async () => {
+    const result = await api(
+      { method: 'POST', headers: { 'Content-Type': photo.type }, body: photo },
+      '/api/images',
+    )
+    member.image = result.url
+    notice.value = 'Photo uploaded. Click Save changes to publish it.'
+  })
 }
 // Create and select a local entry at the top of the list. New news starts as a
 // private draft; entries are sent to the server when Save changes is clicked.
@@ -502,9 +525,19 @@ onBeforeRouteLeave(() => !dirty.value || window.confirm('Leave and discard unsav
                       placeholder="https://… or /members/…"
                       maxlength="2000"
                     /><small
-                      >Use an HTTPS image link or an existing image in /members/.</small
+                      >Upload a photo below, or use an HTTPS image link or an existing image in
+                      /members/.</small
                     ></label
-                  ><img
+                  ><label v-if="!photoFile" class="field"
+                    >Upload photo<input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      @change="pickPhoto" /></label
+                  ><PhotoCropper
+                    v-else
+                    :file="photoFile"
+                    @crop="uploadPhoto"
+                    @cancel="photoFile = null" /><img
                     v-if="
                       item.image && (/^https:\/\//.test(item.image) || /^\/(?!\/)/.test(item.image))
                     "
